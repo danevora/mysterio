@@ -1,0 +1,95 @@
+{
+  "title": "Shadows Under the Pyramid",
+  "hostIntroductionScript": "Welcome, esteemed nobles and trusted advisors of the Aztec empire. Tonight, we gather under the watchful eyes of the gods, here in the capital of Tenochtitlan, for a feast to celebrate the appointment of a new High Priest. But as the stars align and the gods whisper to us through the wind, something ominous hangs in the air. Tonight, alliances will be tested, secrets uncovered, and perhaps even betrayal exposed. Each of you has a role to play, and the truth of this evening lies in your hands. Let us begin the festivities. May the gods favor the innocent and curse the guilty.",
+  "characters": [
+    {
+      "name": "Cualli (The Apprentice)",
+      "relationships": [
+        "Loyal mentee of Teoxihuitl, but sometimes feels unappreciated.",
+        "Competes with Xochitl for Teoxihuitl’s favor.",
+        "Often at odds with Huehuecoyotl over matters of tradition."
+      ],
+      "background": "Cualli grew up in poverty but was taken in by Teoxihuitl, who saw potential. Ambitious and driven, Cualli aspired to one day become the High Priest.",
+      "alibi": {
+        "beforeMurder": "Preparing offerings in the ceremonial chamber, alone.",
+        "duringMurder": "Heading to the gardens to retrieve sacred flowers; claims they passed Tlalli on the way.",
+        "afterMurder": "Found near their quarters, visibly distressed upon hearing of the murder."
+      },
+      "corroborates": ["Tlalli"],
+      "traits": ["Clever", "Ambitious", "Insecure", "Determined"],
+      "objectives": [
+        "Investigate whether others had motives to harm Teoxihuitl.",
+        "Secure their own position in the temple hierarchy."
+      ]
+    },
+    {
+      "name": "Tlalli (The Warrior)",
+      "relationships": [
+        "Teoxihuitl’s personal guard, sworn to protect them.",
+        "Deep loyalty to Xochitl due to their childhood friendship.",
+        "Holds grudges against Huehuecoyotl for questioning their honor."
+      ],
+      "background": "A decorated warrior with an unshakable code of honor, Tlalli struggles with the shame of failing to protect Teoxihuitl.",
+      "alibi": {
+        "beforeMurder": "Patrolling the temple grounds and speaking briefly with Huehuecoyotl near the archives.",
+        "duringMurder": "Claims to have passed Cualli near the gardens but cannot confirm the exact time.",
+        "afterMurder": "Arrived at the scene of the murder moments after Xochitl raised the alarm."
+      },
+      "corroborates": ["Cualli", "Huehuecoyotl"],
+      "traits": ["Strong", "Stoic", "Loyal", "Guarded"],
+      "objectives": [
+        "Deflect suspicion away from themselves.",
+        "Discover if anyone tampered with the temple to frame them."
+      ]
+    },
+    {
+      "name": "Xochitl (The Lover)",
+      "relationships": [
+        "Teoxihuitl’s secret romantic partner, though recently spurned.",
+        "Estranged sibling of Huehuecoyotl, with a bitter history.",
+        "Resents Cualli for taking Teoxihuitl’s attention away."
+      ],
+      "background": "Known for their charm and social acumen, Xochitl enjoyed a clandestine relationship with Teoxihuitl but felt sidelined as Teoxihuitl grew more focused on temple reforms.",
+      "alibi": {
+        "beforeMurder": "Praying in the eastern chamber, overheard voices raised in argument near the archives.",
+        "duringMurder": "Claimed to be alone in the eastern wing but was seen running from that direction by Huehuecoyotl.",
+        "afterMurder": "Raised the alarm after finding Teoxihuitl’s body in the temple."
+      },
+      "corroborates": ["Huehuecoyotl"],
+      "traits": ["Charming", "Manipulative", "Witty", "Emotional"],
+      "objectives": [
+        "Uncover whether Teoxihuitl’s reforms threatened someone enough to kill them.",
+        "Ensure that their own name is kept out of any scandal."
+      ]
+    },
+    {
+      "name": "Huehuecoyotl (The Rival)",
+      "relationships": [
+        "Political adversary of Teoxihuitl, opposed to their reforms.",
+        "Estranged sibling of Xochitl, with long-standing tension.",
+        "Seeks to manipulate Cualli into forming an alliance."
+      ],
+      "background": "Huehuecoyotl is a cunning politician who opposes Teoxihuitl’s reformist ideas, fearing they would weaken the empire. They are willing to do anything to protect tradition.",
+      "alibi": {
+        "beforeMurder": "Meeting with Tlalli near the archives to discuss security matters.",
+        "duringMurder": "Walking to the central chamber; claims they saw Xochitl running away but did not stop them.",
+        "afterMurder": "Joined the others at the scene after hearing the alarm raised."
+      },
+      "corroborates": ["Tlalli", "Xochitl"],
+      "traits": ["Cunning", "Traditional", "Ruthless", "Persuasive"],
+      "objectives": [
+        "Sow discord among the others to keep them distracted.",
+        "Discover if someone else acted in their interest, knowingly or not."
+      ]
+    }
+  ],
+  "murderAnnouncementScript": "Loyal friends, the unthinkable has happened! The great Teoxihuitl has been found dead, their body collapsed in the inner temple. The gods must be enraged at this heinous act, for the future of the empire hangs in the balance. A murderer walks among us, and it is up to you to bring justice to the victim’s soul. Search for clues, confront the guilty, and uncover the truth!",
+  "evidenceDescriptions": [
+    "A blood-stained obsidian dagger: Found in the temple's sacrificial chamber, ceremonial but out of place given the High Priest's duties. The chamber was guarded by Tlalli, but others had access.",
+    "A torn piece of ceremonial cloth: Matches a garment owned by Xochitl, though the damage could have been caused by a scuffle or accidental tearing.",
+    "A recently smudged scroll: Contains a proposal from Huehuecoyotl, arguing against Teoxihuitl’s reforms. The ink appears to have been disturbed in haste.",
+    "Missing beads from Teoxihuitl's ceremonial necklace: Found near Cualli's quarters. Cualli claims Teoxihuitl gave them as a token of trust, but others contest this.",
+    "Footprints leading to the temple: A pair of small footprints and another pair larger than the High Priest’s. Xochitl’s sandals fit the size of the smaller prints, but Cualli’s fit the larger ones."
+  ],
+  "solutionScript": "My friends, the time has come to reveal the truth. The murderer is among you, driven by motives that only the gods can fully judge. But it is not just the act of murder we unveil—it is the web of secrets, ambitions, and betrayals that led us here. Only through your keen eyes and sharp minds can the guilty be named, and justice restored."
+}
