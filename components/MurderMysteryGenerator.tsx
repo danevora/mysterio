@@ -4,6 +4,16 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import {
   Card,
   CardContent,
@@ -53,23 +63,45 @@ export default function MurderMysteryGenerator() {
   return (
     <div className="container mx-auto p-4">
       <h1 className="text-2xl font-bold mb-4">Murder Mystery Game Generator</h1>
-      <div className="mb-4">
-        <Input
-          type="text"
-          placeholder="Enter the game theme (e.g., Aztec empire, space station)"
-          value={theme}
-          onChange={(e) => setTheme(e.target.value)}
-          className="mb-2 w-full"
-        />
-        <Input
-          type="number"
-          placeholder="Enter number of players"
-          value={players}
-          min={3}
-          max={8}
-          onChange={(e) => setPlayers(Number(e.target.value))}
-          className="mb-2 w-full"
-        />
+      <div className="space-y-4 mb-4">
+        <div>
+          <Label htmlFor="theme" className="mb-2 block font-semibold">
+            Game Theme
+          </Label>
+          <Input
+            id="theme"
+            type="text"
+            placeholder="Enter the game theme (e.g., Aztec empire, space station)"
+            value={theme}
+            onChange={(e) => setTheme(e.target.value)}
+            className="w-full"
+          />
+        </div>
+
+        <div>
+          <Label htmlFor="players" className="mb-2 block font-semibold">
+            Number of Players
+          </Label>
+          <Select
+            onValueChange={(value) => setPlayers(Number(value))}
+            defaultValue={String(players)}
+          >
+            <SelectTrigger id="players" className="w-full">
+              <SelectValue placeholder="Select the number of players" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel>Players</SelectLabel>
+                {[3, 4, 5, 6, 7, 8].map((playerCount) => (
+                  <SelectItem key={playerCount} value={String(playerCount)}>
+                    {playerCount}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </div>
+
         <Button onClick={handleGenerate} disabled={isGenerating}>
           {isGenerating ? "Generating..." : "Generate Game"}
         </Button>
