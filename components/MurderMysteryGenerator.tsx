@@ -120,6 +120,7 @@ export default function MurderMysteryGenerator() {
           <TabsList>
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="characters">Characters</TabsTrigger>
+            <TabsTrigger value="announcement">Murder Announcement</TabsTrigger>
             <TabsTrigger value="evidence">Evidence</TabsTrigger>
             <TabsTrigger value="solution">Solution</TabsTrigger>
           </TabsList>
@@ -196,6 +197,18 @@ export default function MurderMysteryGenerator() {
                 </CardContent>
               </Card>
             ))}
+          </TabsContent>
+          <TabsContent value="announcement">
+            <Card>
+              <CardHeader>
+                <CardTitle>Murder Announcement</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription>
+                  {gameContent.murderAnnouncementScript}
+                </CardDescription>
+              </CardContent>
+            </Card>
           </TabsContent>
           <TabsContent value="evidence">
             <Card>
