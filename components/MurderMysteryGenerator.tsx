@@ -4,10 +4,15 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Skeleton } from "@/components/ui/skeleton"
-import * as sampleJson from "../public/sampleGame.json"
 
 export default function MurderMysteryGenerator() {
   const [theme, setTheme] = useState<string>("")
@@ -19,12 +24,28 @@ export default function MurderMysteryGenerator() {
     setGameContent(null)
     setIsGenerating(true)
 
-    // Simulating OpenAI API call
-    setTimeout(() => {
-      const generatedJSON = sampleJson // Using imported sample JSON
-      setGameContent(generatedJSON)
+    try {
+      const cleanedTheme =
+        theme.trim() ||
+        "a fun theme of your choice (Luigi's mansion, a masquerade, alien birthday party, etc.)"
+      const response = await fetch("/api/generateGame", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ theme: cleanedTheme, playerCount: players }),
+      })
+
+      if (!response.ok) {
+        throw new Error("Failed to generate the game.")
+      }
+
+      const data = await response.json()
+      setGameContent(data)
+    } catch (error) {
+      console.error("Error generating the game:", error)
+      alert("Failed to generate the game. Please try again.")
+    } finally {
       setIsGenerating(false)
-    }, 2000)
+    }
   }
 
   return (
@@ -71,7 +92,11 @@ export default function MurderMysteryGenerator() {
               <CardHeader>
                 <CardTitle>{gameContent.title}</CardTitle>
               </CardHeader>
-              <CardContent>{gameContent.hostIntroductionScript}</CardContent>
+              <CardContent>
+                <CardDescription>
+                  {gameContent.hostIntroductionScript}
+                </CardDescription>
+              </CardContent>
             </Card>
           </TabsContent>
           <TabsContent value="characters">
@@ -81,55 +106,57 @@ export default function MurderMysteryGenerator() {
                   <CardTitle>{char.name}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p>
-                    <strong>Background:</strong> {char.background}
-                  </p>
-                  <p>
-                    <strong>Relationships:</strong>
-                  </p>
-                  <ul>
-                    {char.relationships.map((rel: string, i: number) => (
-                      <li key={i}>- {rel}</li>
-                    ))}
-                  </ul>
-                  <p>
-                    <strong>Alibi:</strong>
-                  </p>
-                  <ul>
-                    <li>
-                      <strong>Before Murder:</strong> {char.alibi.beforeMurder}
-                    </li>
-                    <li>
-                      <strong>During Murder:</strong> {char.alibi.duringMurder}
-                    </li>
-                    <li>
-                      <strong>After Murder:</strong> {char.alibi.afterMurder}
-                    </li>
-                  </ul>
-                  <p>
-                    <strong>Corroborates:</strong>
-                  </p>
-                  <ul>
-                    {char.corroborates.map((cor: string, i: number) => (
-                      <li key={i}>- {cor}</li>
-                    ))}
-                  </ul>
-                  <p>
-                    <strong>Traits:</strong>
-                  </p>
-                  <ul>
-                    {char.traits.map((trait: string, i: number) => (
-                      <li key={i}>- {trait}</li>
-                    ))}
-                  </ul>
-                  <p>
-                    <strong>Objectives:</strong>
-                  </p>
-                  <ul>
-                    {char.objectives.map((obj: string, i: number) => (
-                      <li key={i}>- {obj}</li>
-                    ))}
-                  </ul>
+                  <CardDescription>
+                    <p>
+                      <strong>Background:</strong> {char.background}
+                    </p>
+                    <p>
+                      <strong>Relationships:</strong>
+                    </p>
+                    <ul>
+                      {char.relationships.map((rel: string, i: number) => (
+                        <li key={i}>{rel}</li>
+                      ))}
+                    </ul>
+                    <p>
+                      <strong>Alibi:</strong>
+                    </p>
+                    <ul>
+                      <li>
+                        <strong>Before Murder:</strong>{" "}
+                        {char.alibi.beforeMurder}
+                      </li>
+                      <li>
+                        <strong>During Murder:</strong>{" "}
+                        {char.alibi.duringMurder}
+                      </li>
+                      <li>
+                        <strong>After Murder:</strong> {char.alibi.afterMurder}
+                      </li>
+                    </ul>
+                    <p>
+                      <strong>Corroborates:</strong>{" "}
+                      {char.corroborates.length > 0
+                        ? char.corroborates.join(", ")
+                        : "None"}
+                    </p>
+                    <p>
+                      <strong>Traits:</strong>
+                    </p>
+                    <ul>
+                      {char.traits.map((trait: string, i: number) => (
+                        <li key={i}>{trait}</li>
+                      ))}
+                    </ul>
+                    <p>
+                      <strong>Objectives:</strong>
+                    </p>
+                    <ul>
+                      {char.objectives.map((objective: string, i: number) => (
+                        <li key={i}>{objective}</li>
+                      ))}
+                    </ul>
+                  </CardDescription>
                 </CardContent>
               </Card>
             ))}
@@ -140,13 +167,15 @@ export default function MurderMysteryGenerator() {
                 <CardTitle>Evidence</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul>
-                  {gameContent.evidenceDescriptions.map(
-                    (evidence: string, index: number) => (
-                      <li key={index}>{evidence}</li>
-                    )
-                  )}
-                </ul>
+                <CardDescription>
+                  <ul>
+                    {gameContent.evidenceDescriptions.map(
+                      (evidence: string, index: number) => (
+                        <li key={index}>{evidence}</li>
+                      )
+                    )}
+                  </ul>
+                </CardDescription>
               </CardContent>
             </Card>
           </TabsContent>
@@ -155,7 +184,9 @@ export default function MurderMysteryGenerator() {
               <CardHeader>
                 <CardTitle>Solution</CardTitle>
               </CardHeader>
-              <CardContent>{gameContent.solutionScript}</CardContent>
+              <CardContent>
+                <CardDescription>{gameContent.solutionScript}</CardDescription>
+              </CardContent>
             </Card>
           </TabsContent>
         </Tabs>
