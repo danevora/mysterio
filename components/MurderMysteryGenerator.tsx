@@ -24,15 +24,20 @@ export default function MurderMysteryGenerator() {
     setGameContent(null)
     setIsGenerating(true)
 
+    const isLocal = false
+
     try {
       const cleanedTheme =
         theme.trim() ||
         "a fun theme of your choice (Luigi's mansion, a masquerade, alien birthday party, etc.)"
-      const response = await fetch("/api/generateGame", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ theme: cleanedTheme, playerCount: players }),
-      })
+      const response = await fetch(
+        isLocal ? "http://localhost:5000/generate-game" : "something else",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ theme: cleanedTheme, playerCount: players }),
+        }
+      )
 
       if (!response.ok) {
         throw new Error("Failed to generate the game.")
