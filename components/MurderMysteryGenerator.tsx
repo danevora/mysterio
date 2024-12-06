@@ -63,6 +63,8 @@ export default function MurderMysteryGenerator() {
           type="number"
           placeholder="Enter number of players"
           value={players}
+          min={3}
+          max={8}
           onChange={(e) => setPlayers(Number(e.target.value))}
           className="mb-2 w-full"
         />
