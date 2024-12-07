@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Skeleton } from "@/components/ui/skeleton"
+import { ThemeToggle } from "./ThemeToggle"
 
 export default function MurderMysteryGenerator() {
   const [theme, setTheme] = useState<string>("")
@@ -62,7 +63,12 @@ export default function MurderMysteryGenerator() {
 
   return (
     <div className="container mx-auto p-4">
-      <h1 className="text-2xl font-bold mb-4">Murder Mystery Game Generator</h1>
+      <div className="flex items-center justify-between mb-4">
+        <h1 className="text-2xl font-bold mb-4">
+          Murder Mystery Game Generator
+        </h1>
+        <ThemeToggle />
+      </div>
       <div className="space-y-4 mb-4">
         <div>
           <Label htmlFor="theme" className="mb-2 block font-semibold">
