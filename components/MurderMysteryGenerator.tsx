@@ -24,12 +24,16 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ThemeToggle } from "./ThemeToggle"
+import { Download } from "lucide-react"
+import { cn } from "@/lib/utils"
+import downloadGame from "@/lib/downloadGame"
 
 export default function MurderMysteryGenerator() {
   const [theme, setTheme] = useState<string>("")
   const [players, setPlayers] = useState<number>(5)
   const [isGenerating, setIsGenerating] = useState<boolean>(false)
   const [gameContent, setGameContent] = useState<any>(null)
+  const [isHovered, setIsHovered] = useState(false)
 
   const handleGenerate = async () => {
     setGameContent(null)
@@ -123,13 +127,47 @@ export default function MurderMysteryGenerator() {
 
       {gameContent && (
         <Tabs defaultValue="overview" className="mt-4">
-          <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="characters">Characters</TabsTrigger>
-            <TabsTrigger value="announcement">Murder Announcement</TabsTrigger>
-            <TabsTrigger value="evidence">Evidence</TabsTrigger>
-            <TabsTrigger value="solution">Solution</TabsTrigger>
-          </TabsList>
+          <div className="flex items-center justify-between">
+            <TabsList>
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="characters">Characters</TabsTrigger>
+              <TabsTrigger value="announcement">
+                Murder Announcement
+              </TabsTrigger>
+              <TabsTrigger value="evidence">Evidence</TabsTrigger>
+              <TabsTrigger value="solution">Solution</TabsTrigger>
+            </TabsList>
+            <Button
+              variant="outline"
+              className={cn(
+                "relative overflow-hidden transition-all duration-300 ease-in-out",
+                isHovered ? "w-36" : "w-12"
+              )}
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+              onClick={() => downloadGame(gameContent)}
+            >
+              <span
+                className={cn(
+                  "absolute inset-0 flex items-center justify-center transition-all duration-300 ease-in-out",
+                  isHovered ? "opacity-0 scale-90" : "opacity-100 scale-100"
+                )}
+              >
+                <Download className="h-4 w-4" />
+              </span>
+              <span
+                className={cn(
+                  "absolute inset-0 flex items-center justify-center transition-all duration-300 ease-in-out",
+                  isHovered
+                    ? "opacity-100 translate-x-0"
+                    : "opacity-0 translate-x-4"
+                )}
+              >
+                <Download className="h-4 w-4 mr-2" />
+                Download
+              </span>
+            </Button>
+          </div>
           <TabsContent value="overview">
             <Card>
               <CardHeader>
