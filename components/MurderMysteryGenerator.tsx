@@ -37,7 +37,7 @@ export default function MurderMysteryGenerator() {
     try {
       const cleanedTheme =
         theme.trim() ||
-        "a fun theme of your choice (Luigi's mansion, a masquerade, alien birthday party, etc.)"
+        "A fun theme of your choice - be creative and make it interesting!"
 
       const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
       const response = await fetch(`${apiUrl}/generate-game`, {
