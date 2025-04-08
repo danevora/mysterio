@@ -1,14 +1,13 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
 
 import { Button } from "@/components/ui/button"
 import downloadGame from "@/lib/downloadGame"
 import { cn } from "@/lib/utils"
+import { GameContent } from "@/types/game"
 import { Download } from "lucide-react"
 import { useState } from "react"
 
-export default function DownloadGameButton(props: any) {
-  const { gameContent } = props
+export default function DownloadGameButton({ gameContent }: {gameContent: GameContent}) {
   const [isHovered, setIsHovered] = useState(false)
 
   return (

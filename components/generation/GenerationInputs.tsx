@@ -1,8 +1,5 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client"
 
-import { ThemeToggle } from "@/components/ThemeToggle"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -17,12 +14,12 @@ import {
 } from "@/components/ui/select"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
+import { GameContent } from "@/types/game"
 import { Book } from "lucide-react"
 import Link from "next/link"
 import { useState } from "react"
 
-export function GenerationInputs(props: any) {
-  const { setGameContent } = props
+export function GenerationInputs({ setGameContent }: { setGameContent: (gameContent: GameContent | null) => void }) {
   const [theme, setTheme] = useState<string>("")
   const [players, setPlayers] = useState<number>(5)
   const [isGenerating, setIsGenerating] = useState<boolean>(false)
