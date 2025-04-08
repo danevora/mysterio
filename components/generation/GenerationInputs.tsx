@@ -60,12 +60,6 @@ export function GenerationInputs(props: any) {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-4">
-        <h1 className="text-2xl font-bold mb-4">
-          Murder Mystery Game Generator
-        </h1>
-        <ThemeToggle />
-      </div>
       <div className="space-y-4 mb-4">
         <div>
           <Label htmlFor="theme" className="mb-2 block font-semibold">
