@@ -9,11 +9,10 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { GameContent } from "@/types/game"
 import DownloadGameButton from "./DownloadButton"
 
-export function GenerationContent(props: any) {
-  const { gameContent } = props
-
+export function GenerationContent({ gameContent }: { gameContent: GameContent }) {
   return (
     <Tabs defaultValue="overview" className="mt-4">
       <div className="flex items-center justify-between">
@@ -39,7 +38,7 @@ export function GenerationContent(props: any) {
         </Card>
       </TabsContent>
       <TabsContent value="characters">
-        {gameContent.characters.map((char: any, index: number) => (
+        {gameContent.characters.map((char, index) => (
           <Card key={index} className="mb-4">
             <CardHeader>
               <CardTitle>{char.name}</CardTitle>
@@ -53,7 +52,7 @@ export function GenerationContent(props: any) {
                   <strong>Relationships:</strong>
                 </p>
                 <ul>
-                  {char.relationships.map((rel: string, i: number) => (
+                  {char.relationships.map((rel, i) => (
                     <li key={i}>{rel}</li>
                   ))}
                 </ul>
@@ -81,7 +80,7 @@ export function GenerationContent(props: any) {
                   <strong>Traits:</strong>
                 </p>
                 <ul>
-                  {char.traits.map((trait: string, i: number) => (
+                  {char.traits.map((trait, i) => (
                     <li key={i}>{trait}</li>
                   ))}
                 </ul>
@@ -118,11 +117,9 @@ export function GenerationContent(props: any) {
           <CardContent>
             <CardDescription>
               <ul>
-                {gameContent.evidenceDescriptions.map(
-                  (evidence: string, index: number) => (
-                    <li key={index}>{evidence}</li>
-                  )
-                )}
+                {gameContent.evidenceDescriptions.map((evidence: string, index: number) => (
+                  <li key={index}>{evidence}</li>
+                ))}
               </ul>
             </CardDescription>
           </CardContent>

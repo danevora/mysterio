@@ -95,7 +95,7 @@ export function GenerationInputs(props: any) {
             <SelectContent>
               <SelectGroup>
                 <SelectLabel>Players</SelectLabel>
-                {[3, 4, 5, 6, 7, 8].map((playerCount) => (
+                {[4, 5, 6, 7, 8, 9, 10, 11, 12].map((playerCount) => (
                   <SelectItem key={playerCount} value={String(playerCount)}>
                     {playerCount}
                   </SelectItem>
