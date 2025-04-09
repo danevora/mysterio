@@ -10,7 +10,7 @@ export default function HowToPlayPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <Link href="/" className="inline-block mb-6">
+      <Link href="/create-game" className="inline-block mb-6">
         <Button
           variant="outline"
           className={cn(
