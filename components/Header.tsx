@@ -3,6 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { ThemeToggle } from "./ThemeToggle"
+import { UserMenu } from "./UserMenu"
 
 export function Header() {
   return (
@@ -18,7 +19,10 @@ export function Header() {
           />
           <span className="font-semibold text-lg text-foreground">Mysterio</span>
         </Link>
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <UserMenu />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   )
