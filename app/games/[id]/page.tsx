@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, use } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Game } from "@/types/game";
+import DownloadGameButton from "@/components/generation/DownloadButton";
 
 export default function GamePage({
   params,
@@ -99,7 +100,14 @@ export default function GamePage({
         <h1 className="text-2xl font-bold">{game.title}</h1>
         <div className="w-[100px]"></div> {/* Spacer for centering */}
       </div>
-      <GenerationContent gameContent={game.gameContent} />
+      <GenerationContent
+        gameContent={game.gameContent}
+        actionButtons={
+          <div className="flex items-center gap-2">
+            <DownloadGameButton gameContent={game.gameContent} />
+          </div>
+        }
+      />
     </div>
   );
 }

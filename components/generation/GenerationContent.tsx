@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   Card,
@@ -6,13 +6,17 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { GameContent } from "@/types/game"
-import DownloadGameButton from "./DownloadButton"
-import FavoriteButton from "./FavoriteButton"
+} from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { GameContent } from "@/types/game";
 
-export function GenerationContent({ gameContent }: { gameContent: GameContent }) {
+export function GenerationContent({
+  gameContent,
+  actionButtons,
+}: {
+  gameContent: GameContent;
+  actionButtons?: React.ReactNode;
+}) {
   return (
     <Tabs defaultValue="overview" className="mt-4">
       <div className="flex items-center justify-between">
@@ -23,10 +27,7 @@ export function GenerationContent({ gameContent }: { gameContent: GameContent })
           <TabsTrigger value="evidence">Evidence</TabsTrigger>
           <TabsTrigger value="solution">Solution</TabsTrigger>
         </TabsList>
-        <div className="flex items-center gap-2">
-          <DownloadGameButton gameContent={gameContent} />
-          <FavoriteButton gameContent={gameContent} />
-        </div>
+        {actionButtons}
       </div>
       <TabsContent value="overview">
         <Card>
@@ -120,9 +121,11 @@ export function GenerationContent({ gameContent }: { gameContent: GameContent })
           <CardContent>
             <CardDescription>
               <ul>
-                {gameContent.evidenceDescriptions.map((evidence: string, index: number) => (
-                  <li key={index}>{evidence}</li>
-                ))}
+                {gameContent.evidenceDescriptions.map(
+                  (evidence: string, index: number) => (
+                    <li key={index}>{evidence}</li>
+                  )
+                )}
               </ul>
             </CardDescription>
           </CardContent>
@@ -139,5 +142,5 @@ export function GenerationContent({ gameContent }: { gameContent: GameContent })
         </Card>
       </TabsContent>
     </Tabs>
-  )
+  );
 }
