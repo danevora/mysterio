@@ -20,7 +20,7 @@ export default function SaveButton({
 
   const handleSave = async () => {
     setIsSaving(true);
-    const { data, error } = await createGame(gameContent);
+    const { error } = await createGame(gameContent);
     setIsSaving(false);
 
     if (error) {
