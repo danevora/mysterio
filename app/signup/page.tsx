@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label"
 export default function SignUpPage() {
   const router = useRouter()
   const [email, setEmail] = useState("")
+  const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
@@ -20,18 +21,49 @@ export default function SignUpPage() {
     setLoading(true)
     setError("")
 
-    const { error } = await supabase.auth.signUp({
+    // 1. Check if username is already taken
+    const { data: existingUser } = await supabase
+      .from('profiles')
+      .select('username')
+      .eq('username', username || email)
+      .single()
+
+    if (existingUser) {
+      setError("Username already taken. Please choose another.")
+      setLoading(false)
+      return
+    }
+
+    // 2. Sign up the user
+    const { data: authData, error: signUpError } = await supabase.auth.signUp({
       email,
       password,
     })
 
-    if (error) {
-      setError(error.message)
+    if (signUpError) {
+      setError(signUpError.message)
       setLoading(false)
-    } else {
-      router.replace("/login")
-      router.refresh()
+      return
     }
+
+    if (authData.user) {
+      // 3. Create their profile
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .insert({
+          id: authData.user.id,
+          username: username || email,
+        })
+
+      if (profileError) {
+        setError("Failed to create profile. Please contact support.")
+        setLoading(false)
+        return
+      }
+    }
+
+    router.replace("/login")
+    router.refresh()
   }
 
   return (
@@ -45,7 +77,21 @@ export default function SignUpPage() {
             id="email"
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              if (!username) setUsername(e.target.value) // Set username placeholder to email
+            }}
+            required
+          />
+        </div>
+        <div>
+          <Label htmlFor="username">Username</Label>
+          <Input
+            id="username"
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder={email} // Use email as placeholder
             required
           />
         </div>
