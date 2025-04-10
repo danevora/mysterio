@@ -1,40 +1,51 @@
-"use client"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import { createGame } from "@/lib/games"
-import { cn } from "@/lib/utils"
-import { GameContent } from "@/types/game"
-import { Star } from "lucide-react"
-import { useState } from "react"
-import { useToast } from "@/hooks/use-toast"
-import { useRouter } from "next/navigation"
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
+import { createGame } from "@/lib/games";
+import { cn } from "@/lib/utils";
+import { GameContent } from "@/types/game";
+import { Star } from "lucide-react";
+import { useState } from "react";
 
-export default function FavoriteButton({ gameContent }: {gameContent: GameContent}) {
-  const [isHovered, setIsHovered] = useState(false)
-  const [isSaving, setIsSaving] = useState(false)
-  const { toast } = useToast()
+export default function FavoriteButton({
+  gameContent,
+}: {
+  gameContent: GameContent;
+}) {
+  const [isHovered, setIsHovered] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
+  const { toast } = useToast();
 
   const handleSave = async () => {
-    setIsSaving(true)
-    const { data, error } = await createGame(gameContent)
-    setIsSaving(false)
+    setIsSaving(true);
+    const { data, error } = await createGame(gameContent);
+    setIsSaving(false);
 
     if (error) {
       toast({
         title: "Error saving game",
         description: error.message,
-        variant: "destructive"
-      })
-      return
+        variant: "destructive",
+      });
+      return;
     }
 
     toast({
       title: "Game saved!",
-      description: "Your mystery game has been saved successfully."
-    })
-    
+      description:
+        "Your mystery game has been saved successfully. You can find it in your profile.",
+    });
+
+    setIsSaved(true);
+
     // Optionally redirect to the game page
     // router.push(`/games/${data?.id}`)
+  };
+
+  if (isSaved) {
+    return null;
   }
 
   return (
@@ -67,5 +78,5 @@ export default function FavoriteButton({ gameContent }: {gameContent: GameConten
         Favorite
       </span>
     </Button>
-  )
+  );
 }
