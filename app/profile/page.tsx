@@ -174,8 +174,8 @@ export default function ProfilePage() {
     return (
       <AuthCheck>
         <div className="container mx-auto py-12">
-          <div className="animate-pulse bg-card p-8 rounded-xl shadow-lg">
-            <div className="h-24 bg-muted rounded"></div>
+          <div className="flex items-center justify-center">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
           </div>
         </div>
       </AuthCheck>
