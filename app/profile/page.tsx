@@ -240,7 +240,7 @@ export default function ProfilePage() {
             </div>
             <div className="space-y-2">
               <h3 className="text-sm font-medium text-muted-foreground">
-                Favorited Games
+                Saved Games
               </h3>
               <p className="text-2xl font-semibold">
                 {profileData.favoritesCount}
@@ -248,6 +248,7 @@ export default function ProfilePage() {
             </div>
           </div>
         </div>
+        <h2 className="text-2xl font-bold mb-4">Saved Games</h2>
         <DataTable columns={columns} data={games} />
       </div>
     </AuthCheck>

@@ -8,7 +8,7 @@ import { GameContent } from "@/types/game";
 import { Star } from "lucide-react";
 import { useState } from "react";
 
-export default function FavoriteButton({
+export default function SaveButton({
   gameContent,
 }: {
   gameContent: GameContent;
@@ -75,7 +75,7 @@ export default function FavoriteButton({
         )}
       >
         <Star className="h-4 w-4 mr-2" />
-        Favorite
+        Save
       </span>
     </Button>
   );
