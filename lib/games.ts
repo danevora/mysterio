@@ -1,7 +1,55 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+import { supabase } from "./supabase"
+import type { DraftGame, Game } from "@/types/game"
+import type { GameContent } from "@/types/game"
 import jsPDF from "jspdf"
 
-const downloadGame = (gameContent: any) => {
+export async function createGame(gameContent: GameContent): Promise<{ data: Game | null, error: Error | null }> {
+  const { data: authUser } = await supabase.auth.getUser()
+  
+  if (!authUser?.user) {
+    return { 
+      data: null, 
+      error: new Error("You must be logged in to create a game") 
+    }
+  }
+
+  // Build the DraftGame object from GameContent
+  const draft: DraftGame = {
+    title: gameContent.title,
+    createdBy: authUser.user.id,
+    playerCount: gameContent.characters.length,
+    gameContent
+  }
+
+  const { data, error } = await supabase
+    .from('games')
+    .insert({
+      title: draft.title,
+      created_by: draft.createdBy,
+      player_count: draft.playerCount,
+      game_content: draft.gameContent
+    })
+    .select()
+    .single()
+
+  if (error) {
+    return { data: null, error }
+  }
+
+  // Transform the database response to match our Game type
+  const game: Game = {
+    id: data.id,
+    title: data.title,
+    createdBy: data.created_by,
+    playerCount: data.player_count,
+    gameContent: data.game_content,
+    createdAt: data.created_at
+  }
+
+  return { data: game, error: null }
+}
+
+export const downloadGame = (gameContent: GameContent) => {
   const pdf = new jsPDF()
   const pageHeight = pdf.internal.pageSize.height
   const maxWidth = 180
@@ -130,5 +178,3 @@ const downloadGame = (gameContent: any) => {
   // Save the PDF
   pdf.save(`${gameContent.title}.pdf`)
 }
-
-export default downloadGame

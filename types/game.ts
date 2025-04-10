@@ -1,3 +1,15 @@
+export interface DraftGame {
+    title: string
+    createdBy: string
+    playerCount: number
+    gameContent: GameContent
+}
+
+export interface Game extends DraftGame {
+    id: string
+    createdAt: string
+}
+
 export interface Alibi {
   beforeMurder: string
   duringMurder: string

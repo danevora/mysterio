@@ -10,6 +10,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { GameContent } from "@/types/game"
 import DownloadGameButton from "./DownloadButton"
+import FavoriteButton from "./FavoriteButton"
 
 export function GenerationContent({ gameContent }: { gameContent: GameContent }) {
   return (
@@ -22,7 +23,10 @@ export function GenerationContent({ gameContent }: { gameContent: GameContent })
           <TabsTrigger value="evidence">Evidence</TabsTrigger>
           <TabsTrigger value="solution">Solution</TabsTrigger>
         </TabsList>
-        <DownloadGameButton gameContent={gameContent} />
+        <div className="flex items-center gap-2">
+          <DownloadGameButton gameContent={gameContent} />
+          <FavoriteButton gameContent={gameContent} />
+        </div>
       </div>
       <TabsContent value="overview">
         <Card>

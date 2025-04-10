@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import downloadGame from "@/lib/downloadGame"
+import { downloadGame } from "@/lib/games"
 import { cn } from "@/lib/utils"
 import { GameContent } from "@/types/game"
 import { Download } from "lucide-react"
