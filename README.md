@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mysterio
+
+A modern web application for creating and managing mystery games.
+
+## Features
+
+- **Authentication System**
+  - Secure email/password authentication using Supabase Auth
+  - Protected routes for authenticated users
+  - User profile management
+  - Account settings with password reset functionality
+
+- **User Interface**
+  - Modern, responsive design using Radix UI components
+  - User-friendly navigation with dropdown menus
+  - Form validation and error handling
+  - Real-time feedback for user actions
+
+## Tech Stack
+
+- **Frontend Framework**: Next.js 15
+- **Authentication**: Supabase Auth
+- **UI Components**: Radix UI
+- **Database**: Supabase
+- **Styling**: Tailwind CSS
 
 ## Getting Started
 
-First, run the development server:
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   # or
+   yarn
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+3. Set up environment variables:
+   Create a `.env` file with the following:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+   SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+   ```
+
+4. Run the development server:
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) with your browser
+
+## Project Structure
+
+```
+frontend/
+├── app/                    # Next.js app directory
+│   ├── api/               # API routes
+│   ├── settings/         # User settings page
+│   ├── profile/         # User profile page
+│   ├── create-game/    # Game creation page
+│   └── ...
+├── components/           # Reusable components
+├── lib/                 # Utility functions and configurations
+└── public/             # Static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Security
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Environment variables are properly segregated between client and server
+- Protected API routes with proper error handling
+- Secure session management
+- Server-side operations for sensitive actions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Contributing
 
-## Learn More
+1. Fork the repository
+2. Create your feature branch
+3. Commit your changes
+4. Push to the branch
+5. Create a new Pull Request
 
-To learn more about Next.js, take a look at the following resources:
+## License
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is licensed under the MIT License - see the LICENSE file for details.
