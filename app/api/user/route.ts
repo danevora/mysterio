@@ -33,9 +33,11 @@ export async function DELETE(request: Request) {
     }
 
     return NextResponse.json({ success: true })
-  } catch (error: any) {
+  } catch (error) {
     return NextResponse.json(
-      { error: error.message || 'Failed to delete user account' },
+      { 
+        error: error instanceof Error ? error.message : 'Failed to delete user account'
+      },
       { status: 500 }
     )
   }

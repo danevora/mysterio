@@ -80,8 +80,8 @@ export default function SettingsPage() {
       if (profileError) throw profileError;
 
       setSuccessMessage("Profile updated successfully");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update profile");
     } finally {
       setIsLoading(false);
     }
@@ -95,8 +95,10 @@ export default function SettingsPage() {
       const { error } = await supabase.auth.resetPasswordForEmail(email);
       if (error) throw error;
       setSuccessMessage("Password reset email sent. Please check your inbox.");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to send reset email"
+      );
     }
   };
 
@@ -110,24 +112,24 @@ export default function SettingsPage() {
       } = await supabase.auth.getUser();
       if (!user) throw new Error("Not authenticated");
 
-      const response = await fetch('/api/user', {
-        method: 'DELETE',
+      const response = await fetch("/api/user", {
+        method: "DELETE",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({ userId: user.id }),
       });
 
       const result = await response.json();
-      
+
       if (!response.ok) {
         throw new Error(result.error);
       }
 
       // No need to manually sign out as the user account is deleted
       router.replace("/");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to delete profile");
       setIsLoading(false);
     }
   };
