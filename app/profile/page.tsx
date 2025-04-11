@@ -14,7 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Eye, MoreHorizontal, Trash } from "lucide-react";
+import { Eye, MoreHorizontal, Trash, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
 export default function ProfilePage() {
   const [profileData, setProfileData] = useState<{
@@ -225,6 +225,18 @@ export default function ProfilePage() {
     <AuthCheck>
       <div className="container mx-auto py-12">
         <div className="bg-card p-8 rounded-xl shadow-lg mb-8">
+          <div className="flex justify-between items-start mb-6">
+            <h2 className="text-2xl font-bold">Profile</h2>
+            <Button
+              variant="outline"
+              size="sm"
+              className="flex items-center gap-2"
+              onClick={() => router.push('/settings')}
+            >
+              <Settings className="h-4 w-4" />
+              Settings
+            </Button>
+          </div>
           <div className="grid grid-cols-3 gap-8">
             <div className="space-y-2">
               <h3 className="text-sm font-medium text-muted-foreground">
