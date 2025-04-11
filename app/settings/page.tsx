@@ -125,8 +125,7 @@ export default function SettingsPage() {
       if (!response.ok) {
         throw new Error(result.error);
       }
-
-      // No need to manually sign out as the user account is deleted
+      supabase.auth.signOut();
       router.replace("/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to delete profile");

@@ -1,39 +1,40 @@
-"use client"
+"use client";
 
-import { useRouter } from "next/navigation"
-import { useState, useEffect } from "react"
-import { LogIn, User, LogOut } from "lucide-react"
+import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
+import { LogIn, User, LogOut } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "./ui/dropdown-menu"
-import { Button } from "./ui/button"
-import { supabase } from "@/lib/supabase"
-import type { User as SupabaseUser } from "@supabase/supabase-js"
+} from "./ui/dropdown-menu";
+import { Button } from "./ui/button";
+import { supabase } from "@/lib/supabase";
+import type { User as SupabaseUser } from "@supabase/supabase-js";
 
 export function UserMenu() {
-  const router = useRouter()
-  const [user, setUser] = useState<SupabaseUser | null>(null)
+  const router = useRouter();
+  const [user, setUser] = useState<SupabaseUser | null>(null);
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
-    })
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
 
     supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null)
-    })
+      setUser(session?.user ?? null);
+    });
 
-    return () => subscription.unsubscribe()
-  }, [])
+    return () => subscription.unsubscribe();
+  }, []);
 
   const handleLogout = async () => {
-    await supabase.auth.signOut()
-    router.refresh()
-    router.replace("/login")
-  }
+    await supabase.auth.signOut();
+    router.replace("/");
+  };
 
   if (!user) {
     return (
@@ -41,7 +42,7 @@ export function UserMenu() {
         <LogIn className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100" />
         Login
       </Button>
-    )
+    );
   }
 
   return (
@@ -61,5 +62,5 @@ export function UserMenu() {
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  )
+  );
 }
