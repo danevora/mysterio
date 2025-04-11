@@ -1,43 +1,49 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
-import Link from "next/link"
-import { supabase } from "@/lib/supabase"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export default function LoginPage() {
-  const router = useRouter()
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [error, setError] = useState("")
-  const [loading, setLoading] = useState(false)
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setError("")
+    e.preventDefault();
+    setLoading(true);
+    setError("");
 
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,
-    })
+    });
 
     if (error) {
-      setError(error.message)
-      setLoading(false)
+      setError(error.message);
+      setLoading(false);
     } else {
-      router.replace("/")
-      router.refresh()
+      router.replace("/");
+      router.refresh();
     }
-  }
+  };
 
   return (
     <div className="container mx-auto max-w-md py-12">
-      <h1 className="text-2xl font-bold mb-6">Login</h1>
-      {error && <div className="bg-red-100 text-red-600 p-3 rounded mb-4">{error}</div>}
+      <h1 className="text-2xl font-bold mb-6 text-center">Login</h1>
+      <p className="text-muted-foreground mb-6 text-center">
+        Sign in to generate and save your own custom murder mystery games with
+        AI
+      </p>
+      {error && (
+        <div className="bg-red-100 text-red-600 p-3 rounded mb-4">{error}</div>
+      )}
       <form onSubmit={handleLogin} className="space-y-4">
         <div>
           <Label htmlFor="email">Email</Label>
@@ -70,5 +76,5 @@ export default function LoginPage() {
         </Link>
       </p>
     </div>
-  )
+  );
 }
