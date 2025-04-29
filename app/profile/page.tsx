@@ -16,12 +16,21 @@ import {
 import { Button } from "@/components/ui/button";
 import { Eye, MoreHorizontal, Trash, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
+
 export default function ProfilePage() {
   const [profileData, setProfileData] = useState<{
+    id: string;
     username: string;
     favoritesCount: number;
     createdAt: Date;
-  }>({ username: "", favoritesCount: 0, createdAt: new Date() });
+    credits: number;
+  }>({
+    id: "",
+    username: "",
+    favoritesCount: 0,
+    createdAt: new Date(),
+    credits: 0,
+  });
   const [games, setGames] = useState<Game[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -97,7 +106,7 @@ export default function ProfilePage() {
   ];
 
   useEffect(() => {
-    const loadProfileData = async () => {
+    const fetchData = async () => {
       try {
         setError(null);
         const {
@@ -115,7 +124,7 @@ export default function ProfilePage() {
 
         const { data: profile, error: profileError } = await supabase
           .from("profiles")
-          .select("username, created_at")
+          .select("id, username, created_at, credits")
           .eq("id", session.user.id)
           .single();
 
@@ -154,9 +163,11 @@ export default function ProfilePage() {
         setGames(mappedGames);
 
         setProfileData({
+          id: profile.id,
           username: profile.username,
           favoritesCount: mappedGames.length,
           createdAt: new Date(profile.created_at),
+          credits: profile.credits || 0,
         });
       } catch (err) {
         setError(
@@ -167,13 +178,16 @@ export default function ProfilePage() {
       }
     };
 
-    loadProfileData();
+    fetchData();
   }, []);
 
   if (isLoading) {
     return (
       <AuthCheck>
         <div className="container mx-auto py-12">
+          <h1 className="text-4xl font-bold mb-8 text-primary text-center">
+            Profile
+          </h1>
           <div className="flex items-center justify-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
           </div>
@@ -231,7 +245,7 @@ export default function ProfilePage() {
               variant="outline"
               size="sm"
               className="flex items-center gap-2"
-              onClick={() => router.push('/settings')}
+              onClick={() => router.push("/settings")}
             >
               <Settings className="h-4 w-4" />
               Settings

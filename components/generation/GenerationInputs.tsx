@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -11,49 +11,83 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Skeleton } from "@/components/ui/skeleton"
-import { cn } from "@/lib/utils"
-import { GameContent } from "@/types/game"
-import { Book } from "lucide-react"
-import Link from "next/link"
-import { useState } from "react"
+} from "@/components/ui/select";
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
+import { GameContent } from "@/types/game";
+import { Book } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { checkAndDeductCredits } from "@/lib/credits";
+import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/lib/supabase";
 
-export function GenerationInputs({ setGameContent }: { setGameContent: (gameContent: GameContent | null) => void }) {
-  const [theme, setTheme] = useState<string>("")
-  const [players, setPlayers] = useState<number>(5)
-  const [isGenerating, setIsGenerating] = useState<boolean>(false)
-  const [isHovered, setIsHovered] = useState(false)
+export function GenerationInputs({
+  setGameContent,
+}: {
+  setGameContent: (gameContent: GameContent | null) => void;
+}) {
+  const [theme, setTheme] = useState<string>("");
+  const [players, setPlayers] = useState<number>(5);
+  const [isGenerating, setIsGenerating] = useState<boolean>(false);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const router = useRouter();
+  const { toast } = useToast();
 
   const handleGenerate = async () => {
-    setGameContent(null)
-    setIsGenerating(true)
+    setGameContent(null);
+    setIsGenerating(true);
 
     try {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
+        toast({
+          title: "Error",
+          description: "You must be logged in to generate games.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      const hasCredits = await checkAndDeductCredits(user.id);
+      if (!hasCredits) {
+        toast({
+          title: "Insufficient Credits",
+          description: "Please purchase more credits to generate games.",
+          variant: "destructive",
+        });
+        router.push("/profile");
+        return;
+      }
+
       const cleanedTheme =
         theme.trim() ||
-        "A fun theme of your choice - be creative and make it interesting!"
+        "A fun theme of your choice - be creative and make it interesting!";
 
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
       const response = await fetch(`${apiUrl}/generate-game`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ theme: cleanedTheme, playerCount: players }),
-      })
+      });
 
       if (!response.ok) {
-        throw new Error("Failed to generate the game.")
+        throw new Error("Failed to generate the game.");
       }
 
-      const data = await response.json()
-      setGameContent(data)
+      const data = await response.json();
+      setGameContent(data);
     } catch (error) {
-      console.error("Error generating the game:", error)
-      alert("Failed to generate the game. Please try again.")
+      console.error("Error generating the game:", error);
+      alert("Failed to generate the game. Please try again.");
     } finally {
-      setIsGenerating(false)
+      setIsGenerating(false);
     }
-  }
+  };
 
   return (
     <div>
@@ -142,5 +176,5 @@ export function GenerationInputs({ setGameContent }: { setGameContent: (gameCont
         </div>
       )}
     </div>
-  )
+  );
 }
