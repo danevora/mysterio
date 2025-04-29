@@ -42,12 +42,15 @@ export function Credits({ userId, currentCredits }: { userId: string; currentCre
   };
 
   return (
-    <div className="rounded-lg border p-4 mb-4">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">Credits Balance: {currentCredits}</h2>
+    <div className="space-y-2">
+      <h3 className="text-sm font-medium text-muted-foreground">
+        Credits Balance
+      </h3>
+      <div className="flex items-center gap-4">
+        <p className="text-2xl font-semibold">{currentCredits}</p>
         <Dialog>
           <DialogTrigger asChild>
-            <Button>Buy Credits</Button>
+            <Button variant="outline" size="sm">Buy Credits</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
@@ -57,11 +60,11 @@ export function Credits({ userId, currentCredits }: { userId: string; currentCre
               {CREDIT_PACKAGES.map((pkg) => (
                 <div
                   key={pkg.id}
-                  className="flex justify-between items-center p-4 border rounded-lg"
+                  className="flex justify-between items-center p-4 border rounded-lg hover:border-primary transition-colors"
                 >
                   <div>
                     <h3 className="font-semibold">{pkg.name}</h3>
-                    <p className="text-sm text-gray-500">${(pkg.price / 100).toFixed(2)}</p>
+                    <p className="text-sm text-muted-foreground">${(pkg.price / 100).toFixed(2)}</p>
                   </div>
                   <Button
                     onClick={() => handlePurchase(pkg.id)}

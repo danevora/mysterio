@@ -16,6 +16,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Eye, MoreHorizontal, Trash, Settings } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { Credits } from "@/components/Credits";
 
 export default function ProfilePage() {
   const [profileData, setProfileData] = useState<{
@@ -251,7 +252,7 @@ export default function ProfilePage() {
               Settings
             </Button>
           </div>
-          <div className="grid grid-cols-3 gap-8">
+          <div className="grid grid-cols-4 gap-8">
             <div className="space-y-2">
               <h3 className="text-sm font-medium text-muted-foreground">
                 Username
@@ -272,6 +273,12 @@ export default function ProfilePage() {
                 {profileData.favoritesCount}
               </p>
             </div>
+            {profileData.id && (
+              <Credits
+                userId={profileData.id}
+                currentCredits={profileData.credits}
+              />
+            )}
           </div>
         </div>
         <h2 className="text-2xl font-bold mb-4">Saved Games</h2>
