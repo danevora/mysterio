@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { loadStripe } from '@stripe/stripe-js';
-import { Button } from './ui/button';
-import { CREDIT_PACKAGES } from '@/types/payment';
+import { useState } from "react";
+import { loadStripe } from "@stripe/stripe-js";
+import { Button } from "./ui/button";
+import { CREDIT_PACKAGES } from "@/types/payment";
 
 import {
   Dialog,
@@ -9,20 +9,27 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog';
+} from "@/components/ui/dialog";
 
-
-export function Credits({ userId, currentCredits }: { userId: string; currentCredits: number }) {
+export function Credits({
+  userId,
+  currentCredits,
+}: {
+  userId: string;
+  currentCredits: number;
+}) {
   const [isLoading, setIsLoading] = useState(false);
-  const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
+  const stripePromise = loadStripe(
+    process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!
+  );
 
   const handlePurchase = async (packageId: string) => {
     try {
       setIsLoading(true);
-      const response = await fetch('/api/create-checkout-session', {
-        method: 'POST',
+      const response = await fetch("/api/create-checkout-session", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           packageId,
@@ -35,7 +42,7 @@ export function Credits({ userId, currentCredits }: { userId: string; currentCre
       const stripe = await stripePromise;
       await stripe?.redirectToCheckout({ sessionId });
     } catch (error) {
-      console.error('Error:', error);
+      console.error("Error:", error);
     } finally {
       setIsLoading(false);
     }
@@ -50,7 +57,9 @@ export function Credits({ userId, currentCredits }: { userId: string; currentCre
         <p className="text-2xl font-semibold">{currentCredits}</p>
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="outline" size="sm">Buy Credits</Button>
+            <Button variant="outline" size="sm">
+              Buy Credits
+            </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
@@ -64,7 +73,9 @@ export function Credits({ userId, currentCredits }: { userId: string; currentCre
                 >
                   <div>
                     <h3 className="font-semibold">{pkg.name}</h3>
-                    <p className="text-sm text-muted-foreground">${(pkg.price / 100).toFixed(2)}</p>
+                    <p className="text-sm text-muted-foreground">
+                      ${(pkg.price / 100).toFixed(2)}
+                    </p>
                   </div>
                   <Button
                     onClick={() => handlePurchase(pkg.id)}
