@@ -8,10 +8,16 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 });
 
 // Initialize Supabase with service role key for admin operations
-const supabase = createClient(
+const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+  process.env.SUPABASE_SERVICE_ROLE_KEY!,
+  {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false
+    }
+  }
+)
 
 export async function POST(req: Request) {
   const body = await req.text();
@@ -40,11 +46,16 @@ export async function POST(req: Request) {
     const { userId, credits } = session.metadata!;
 
     // Add credits to user's profile
-    const { error } = await supabase.rpc("add_credits", {
-      p_user_id: userId,
-      p_credits: parseInt(credits),
-    });
-
+    const { data: profile, error: profileError } = await supabaseAdmin.from("profiles").select("credits").eq("id", userId).single();
+    if (profileError) {
+      console.error("Error fetching profile:", profileError);
+      return NextResponse.json(
+        { error: "Failed to fetch profile" },
+        { status: 500 }
+      );
+    }
+    const { error } = await supabaseAdmin.from("profiles").update({ credits: parseInt(credits) + (profile?.credits || 0) }).eq("id", userId).single();
+    console.log(`Successfully added ${credits} credits to user ${userId}`);
     if (error) {
       console.error("Error adding credits:", error);
       return NextResponse.json(
