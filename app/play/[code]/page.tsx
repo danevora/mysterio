@@ -8,7 +8,7 @@ import { GameProvider, useGame, GamePhase } from "@/lib/gameContext";
 import { ArrowLeft, Copy, Users } from "lucide-react";
 
 function GameRoom() {
-  const { gameState, isHost, setReady, nextPhase } = useGame();
+  const { gameState, isHost, setReady, nextPhase, socket } = useGame();
 
   if (!gameState) {
     return (
@@ -36,7 +36,14 @@ function GameRoom() {
                   key={id}
                   className="p-4 flex items-center justify-between"
                 >
-                  <span>{player.name}</span>
+                  <div className="flex items-center gap-2">
+                    <span>{player.name}</span>
+                    {player.isHost && (
+                      <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
+                        Host
+                      </span>
+                    )}
+                  </div>
                   {player.isReady ? (
                     <span className="text-green-500">Ready</span>
                   ) : (
@@ -45,18 +52,18 @@ function GameRoom() {
                 </Card>
               ))}
             </div>
-            {!gameState.players[gameState.hostId]?.isReady && (
-              <Button onClick={setReady} className="w-full">
-                Ready
-              </Button>
-            )}
+            <Button
+              onClick={setReady}
+              className="w-full"
+              variant={gameState.players[socket?.id ?? '']?.isReady ? "outline" : "default"}
+            >
+              {gameState.players[socket?.id ?? '']?.isReady ? "Unready" : "Ready"}
+            </Button>
             {isHost && (
               <Button
                 onClick={nextPhase}
                 className="w-full"
-                disabled={
-                  !Object.values(gameState.players).every((p) => p.isReady)
-                }
+                disabled={!Object.values(gameState.players).every((p) => p.isReady)}
               >
                 Start Game
               </Button>

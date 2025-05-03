@@ -89,14 +89,13 @@ export default function GamePage({
 
   return (
     <div className="container mx-auto py-12">
-      <div className="mb-8 flex items-center justify-between">
+      <div className="flex justify-between items-center mb-4">
         <Button
-          onClick={() => router.back()}
           variant="ghost"
-          className="flex items-center gap-2"
+          onClick={() => router.back()}
+          className="gap-2"
         >
-          <ArrowLeft className="h-4 w-4" />
-          Back
+          <ArrowLeft className="w-4 h-4" /> Back
         </Button>
         <h1 className="text-2xl font-bold">{game.title}</h1>
         <div className="w-[100px]"></div> {/* Spacer for centering */}

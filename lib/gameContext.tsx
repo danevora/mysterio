@@ -18,6 +18,7 @@ export enum GamePhase {
 
 interface Player {
   name: string;
+  isHost: boolean;
   character?: {
     name: string;
     background: string;
@@ -79,7 +80,7 @@ export const GameProvider = ({
     setSocket(socket);
 
     if (isHost) {
-      socket.emit('host_game', { gameId, hostId: socket.id });
+      socket.emit('host_game', { gameId, hostId: socket.id, playerName });
     } else {
       socket.emit('join_game', { gameId, playerName });
     }
@@ -99,7 +100,7 @@ export const GameProvider = ({
   }, [gameId, playerName, isHost]);
 
   const setReady = () => {
-    socket?.emit('player_ready', { gameId });
+    socket?.emit('toggle_ready', { gameId });
   };
 
   const nextPhase = () => {

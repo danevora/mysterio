@@ -1,20 +1,56 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Card } from '@/components/ui/card';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card } from "@/components/ui/card";
+import { supabase } from "@/lib/supabase";
 
 export default function JoinGame() {
-  const [roomCode, setRoomCode] = useState('');
-  const [playerName, setPlayerName] = useState('');
+  const [roomCode, setRoomCode] = useState("");
+  const [username, setUsername] = useState("");
   const router = useRouter();
 
-  const handleJoin = (e: React.FormEvent) => {
+  useEffect(() => {
+    const getUsername = async () => {
+      const {
+        data: { session },
+        error: sessionError,
+      } = await supabase.auth.getSession();
+
+      if (sessionError) {
+        throw new Error("Failed to load user session");
+      }
+
+      if (!session?.user) {
+        throw new Error("No user session found");
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("id, username, created_at, credits")
+        .eq("id", session.user.id)
+        .single();
+
+      if (profileError) {
+        throw new Error("Failed to load profile data");
+      }
+
+      if (!profile) {
+        throw new Error("Profile not found");
+      }
+      setUsername(profile.username);
+    };
+    getUsername();
+  }, []);
+
+  const handleJoin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (roomCode && playerName) {
-      router.push(`/play/${roomCode}?name=${encodeURIComponent(playerName)}&role=player`);
+    if (roomCode && username) {
+      router.push(
+        `/play/${roomCode}?name=${encodeURIComponent(username)}&role=player`
+      );
     }
   };
 
@@ -31,7 +67,10 @@ export default function JoinGame() {
         <h1 className="text-2xl font-bold mb-6">Join a Game</h1>
         <form onSubmit={handleJoin} className="space-y-4">
           <div>
-            <label htmlFor="roomCode" className="block text-sm font-medium mb-1">
+            <label
+              htmlFor="roomCode"
+              className="block text-sm font-medium mb-1"
+            >
               Room Code
             </label>
             <Input
@@ -42,19 +81,6 @@ export default function JoinGame() {
               placeholder="Enter 4-digit code (e.g., WRDF)"
               className="uppercase"
               maxLength={4}
-              required
-            />
-          </div>
-          <div>
-            <label htmlFor="playerName" className="block text-sm font-medium mb-1">
-              Your Name
-            </label>
-            <Input
-              id="playerName"
-              type="text"
-              value={playerName}
-              onChange={(e) => setPlayerName(e.target.value)}
-              placeholder="Enter your name"
               required
             />
           </div>
