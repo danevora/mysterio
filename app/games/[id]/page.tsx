@@ -8,6 +8,7 @@ import { useEffect, useState, use } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Game } from "@/types/game";
 import DownloadGameButton from "@/components/generation/DownloadButton";
+import { HostGameButton } from "@/components/HostGameButton";
 
 export default function GamePage({
   params,
@@ -105,6 +106,7 @@ export default function GamePage({
         actionButtons={
           <div className="flex items-center gap-2">
             <DownloadGameButton gameContent={game.gameContent} />
+            <HostGameButton gameId={game.id} />
           </div>
         }
       />
