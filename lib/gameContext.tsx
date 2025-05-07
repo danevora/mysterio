@@ -1,19 +1,19 @@
-'use client';
-
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { Socket } from 'socket.io-client';
-import { connectSocket, disconnectSocket } from './socketClient';
+"use client";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { Socket } from "socket.io-client";
+import { connectSocket, disconnectSocket } from "./socketClient";
 
 export enum GamePhase {
-  LOBBY = 'lobby',
-  INTRODUCTION = 'introduction',
-  CHARACTER_INTRODUCTIONS = 'character_introductions',
-  SOCIALIZATION = 'socialization',
-  MURDER_ANNOUNCEMENT = 'murder_announcement',
-  GROUP_DISCUSSION = 'group_discussion',
-  EVIDENCE_REVEAL = 'evidence_reveal',
-  FINAL_ACCUSATIONS = 'final_accusations',
-  MURDERER_REVEAL = 'murderer_reveal'
+  LOBBY = "lobby",
+  INTRODUCTION = "introduction",
+  CHARACTER_INTRODUCTIONS = "character_introductions",
+  SOCIALIZATION = "socialization",
+  MURDER_ANNOUNCEMENT = "murder_announcement",
+  GROUP_DISCUSSION = "group_discussion",
+  EVIDENCE_REVEAL = "evidence_reveal",
+  FINAL_ACCUSATIONS = "final_accusations",
+  MURDERER_REVEAL = "murderer_reveal",
 }
 
 interface Player {
@@ -56,7 +56,7 @@ const GameContext = createContext<GameContextType | null>(null);
 export const useGame = () => {
   const context = useContext(GameContext);
   if (!context) {
-    throw new Error('useGame must be used within a GameProvider');
+    throw new Error("useGame must be used within a GameProvider");
   }
   return context;
 };
@@ -80,16 +80,16 @@ export const GameProvider = ({
     setSocket(socket);
 
     if (isHost) {
-      socket.emit('host_game', { gameId, hostId: socket.id, playerName });
+      socket.emit("host_game", { gameId, hostId: socket.id, playerName });
     } else {
-      socket.emit('join_game', { gameId, playerName });
+      socket.emit("join_game", { gameId, playerName });
     }
 
-    socket.on('game_state_update', (newState: GameState) => {
+    socket.on("game_state_update", (newState: GameState) => {
       setGameState(newState);
     });
 
-    socket.on('game_ended', ({ reason }) => {
+    socket.on("game_ended", ({ reason }) => {
       alert(`Game ended: ${reason}`);
       // Handle game end (e.g., redirect to home)
     });
@@ -100,18 +100,18 @@ export const GameProvider = ({
   }, [gameId, playerName, isHost]);
 
   const setReady = () => {
-    socket?.emit('toggle_ready', { gameId });
+    socket?.emit("toggle_ready", { gameId });
   };
 
   const nextPhase = () => {
     if (isHost) {
-      socket?.emit('force_next_phase', { gameId });
+      socket?.emit("force_next_phase", { gameId });
     }
   };
 
   const assignCharacter = (targetPlayerId: string, character: any) => {
     if (isHost) {
-      socket?.emit('assign_character', { gameId, targetPlayerId, character });
+      socket?.emit("assign_character", { gameId, targetPlayerId, character });
     }
   };
 

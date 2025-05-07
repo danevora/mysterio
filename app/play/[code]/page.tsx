@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, use } from "react";
+import { use } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -55,15 +55,23 @@ function GameRoom() {
             <Button
               onClick={setReady}
               className="w-full"
-              variant={gameState.players[socket?.id ?? '']?.isReady ? "outline" : "default"}
+              variant={
+                gameState.players[socket?.id ?? ""]?.isReady
+                  ? "outline"
+                  : "default"
+              }
             >
-              {gameState.players[socket?.id ?? '']?.isReady ? "Unready" : "Ready"}
+              {gameState.players[socket?.id ?? ""]?.isReady
+                ? "Unready"
+                : "Ready"}
             </Button>
             {isHost && (
               <Button
                 onClick={nextPhase}
                 className="w-full"
-                disabled={!Object.values(gameState.players).every((p) => p.isReady)}
+                disabled={
+                  !Object.values(gameState.players).every((p) => p.isReady)
+                }
               >
                 Start Game
               </Button>
